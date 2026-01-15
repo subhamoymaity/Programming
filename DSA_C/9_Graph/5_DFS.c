@@ -1,0 +1,62 @@
+#include<stdio.h>
+#include<stdlib.h>
+//globally decleared
+int visited[7] = {0,0,0,0,0,0,0};
+    int A[7][7] = {
+        {0,1,1,1,0,0,0},
+        {1,0,1,0,0,0,0},
+        {1,1,0,1,1,0,0},
+        {1,0,1,0,1,0,0},
+        {0,0,1,1,0,1,1},
+        {0,0,0,0,1,0,0}, 
+        {0,0,0,0,1,0,0} 
+    };
+
+void dfs(int i){
+    printf("%d ",i);
+    visited[i]=1;
+    for(int j=0;j<7;j++){
+        if(A[i][j]==1 && !visited[j]){
+            dfs(j);
+        }
+    }
+}
+
+int main(){
+    dfs(0);
+    return 0;
+}
+
+
+                //Alternative code 
+/*
+#include<stdio.h>
+#include<stdlib.h>
+
+int visited[7] = {0,0,0,0,0,0,0}; // Declare visited globally
+
+void dfs(int i, int A[][7]) {
+    printf("%d ", i);
+    visited[i] = 1;
+    for(int j = 0; j < 7; j++) {
+        if(A[i][j] == 1 && !visited[j]) {
+            dfs(j, A);
+        }
+    }
+}
+
+int main() {
+    int A[7][7] = {
+        {0,1,1,1,0,0,0},
+        {1,0,1,0,0,0,0},
+        {1,1,0,1,1,0,0},
+        {1,0,1,0,1,0,0},
+        {0,0,1,1,0,1,1},
+        {0,0,0,0,1,0,0}, 
+        {0,0,0,0,1,0,0} 
+    };
+
+    dfs(0, A);
+    return 0;
+}
+*/
