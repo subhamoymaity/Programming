@@ -1,0 +1,40 @@
+package T_Leetcode69;
+
+public class B_ReveseNum {
+
+      public static int reverse(int x) {
+         int sum = 0;
+
+         while (x != 0) {
+            int rem = x % 10;
+            sum = sum * 10 + rem;
+            x = x / 10;
+         }
+         return sum;
+      }
+
+
+public static int reverse2(int x) {
+   int sum = 0;
+
+   while (x != 0) {
+      int rem = x % 10;
+      //overflow check
+      if(sum>Integer.MAX_VALUE/10 || (sum == Integer.MAX_VALUE /10 && rem>7))
+         return 0;
+      if(sum<Integer.MIN_VALUE/10 || (sum == Integer.MIN_VALUE/10 && rem<-8))
+         return 0;
+      sum = sum * 10 + rem;
+      x = x / 10;
+   }
+
+   return sum;
+}
+
+   public static void main(String[] args) {
+      int num=120;
+      int rev=reverse(num);
+      System.out.println(rev);
+   }
+
+}
