@@ -6,6 +6,7 @@ public class BinarySearch {
       if(lb>ub){
          return 0;
       }
+
       else {
          if(arr[mid]==item){
             return 1;

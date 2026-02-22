@@ -1,0 +1,43 @@
+🔑 Key Difference (MOST IMPORTANT)
+
+👉 LeetCode 322 (Coin Change)
+➡️ Minimum number of coins
+
+👉 LeetCode 518 (Coin Change II)
+➡️ Number of ways
+
+Because the question goal is different, the base cases change.
+
+🔹 1️⃣ LeetCode 322 – Minimum Coins
+Meaning of DP:
+
+t[i][j] = minimum coins to make amount j using first i coins
+
+Base cases:
+t[i][0] = 0;
+
+
+✔ To make amount 0, we need 0 coins
+
+t[0][j] = Integer.MAX_VALUE - 1;
+
+
+❌ With 0 coins, we cannot make any positive amount
+So we mark it as impossible
+
+🔹 2️⃣ LeetCode 518 – Number of Ways
+Meaning of DP:
+
+t[i][j] = number of ways to make amount j using first i coins
+
+Base cases:
+t[i][0] = 1;
+
+
+✔ There is exactly 1 way to make amount 0
+➡️ Choose nothing
+
+t[0][j] = 0;
+
+
+❌ With 0 coins, there are 0 ways to make positive amount

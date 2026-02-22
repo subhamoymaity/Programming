@@ -1,5 +1,5 @@
 package T_Leetcode69;
-
+//58
 public class B_lengthOfLastWord {
 public static int lengthOfLastWord(String s){
    String []words=s.trim().split("\\s+");

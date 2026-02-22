@@ -13,38 +13,31 @@ public class D_quick {
 
       int i=low+1;
       int j=high;
-//      while (i < j) {
-//         while (i <= high && a[i] <= pivot) {
-//            i++;
-//         }
-//         while (j >= low && a[j] > pivot) {
-//            j--;
-//         }
-//         if (i < j) {
-//            int temp = a[i];
-//            a[i] = a[j];
-//            a[j] = temp;
-//         }
-//      }
-      do{
-         while(i<=high && a[i]<=pivot){
+      while (i < j) {
+         while (i <= high && a[i] <= pivot) {
             i++;
          }
-         while (j>=low && a[j]>pivot){
+         while (j >= low && a[j] > pivot) {
             j--;
          }
-         if(i<j){
-            temp=a[i];
-            a[i]=a[j];
-            a[j]=temp;
+         if (i < j) {
+             temp = a[i];
+            a[i] = a[j];
+            a[j] = temp;
          }
-      } while (i<j);
+      }
       // not - while (i<=j);  otherwise, it may swap unnecessarily once more when i == j.
       temp=a[j];
       a[j]=a[low];
       a[low]=temp;
       return j;
    }
+   /*
+   What actually happens here?
+   a[j] gets pivot value ✅
+   BUT pivot = temp only changes the local variable
+❌ Array does NOT get updated at low
+   */
    public static void quickSort(int[]a,int low,int high) {
       int p; //p= partitionIndex;
       if (low < high) {
